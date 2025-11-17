@@ -13,7 +13,7 @@ const navItems = [
   { name: 'Chat', to: '/chat' },
 ];
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen, setIsOpen }) => {
   const { hasPermission } = useAuth();
 
   const filteredNavItems = navItems.filter(item =>
@@ -21,27 +21,47 @@ const Sidebar = () => {
   );
 
   return (
-    <div className="fixed top-0 left-0 w-64 h-screen bg-gray-800 text-[var(--color-text-primary)] flex flex-col shadow-lg overflow-hidden z-30">
-      <div className="h-16 flex items-center px-6 text-2xl font-bold border-b border-gray-700">Admin Panel</div>
-      <nav className="flex-1 overflow-y-auto no-scrollbar">
-        <ul className="space-y-2 py-4">
-          {filteredNavItems.map((item) => (
-            <li key={item.name}>
-              <NavLink
-                to={item.to}
-                className={({ isActive }) =>
-                  `block px-6 py-3 hover:bg-gray-700 transition-colors ${
-                    isActive ? 'bg-gray-700 font-semibold text-[var(--color-primary-cyan)]' : ''
-                  }`
-                }
-              >
-                {item.name}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+    <>
+      {/* Overlay for mobile */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+      <div className={`fixed top-0 left-0 w-64 h-screen bg-gray-800 text-[var(--color-text-primary)] flex flex-col shadow-lg overflow-hidden z-50 transform transition-transform duration-300 ${
+        isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      } lg:relative lg:translate-x-0`}>
+        <div className="h-16 flex items-center px-6 text-2xl font-bold border-b border-gray-700">
+          Admin Panel
+          <button
+            onClick={() => setIsOpen(false)}
+            className="ml-auto lg:hidden text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+          >
+            ✕
+          </button>
+        </div>
+        <nav className="flex-1 overflow-y-auto no-scrollbar">
+          <ul className="space-y-2 py-4">
+            {filteredNavItems.map((item) => (
+              <li key={item.name}>
+                <NavLink
+                  to={item.to}
+                  onClick={() => setIsOpen(false)} // Close on mobile after navigation
+                  className={({ isActive }) =>
+                    `block px-6 py-3 hover:bg-gray-700 transition-colors ${
+                      isActive ? 'bg-gray-700 font-semibold text-[var(--color-primary-cyan)]' : ''
+                    }`
+                  }
+                >
+                  {item.name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </>
   );
 };
 

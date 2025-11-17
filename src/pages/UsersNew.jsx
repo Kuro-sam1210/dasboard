@@ -41,7 +41,7 @@ export default function UsersNew() {
   return (
     <div className="p-8 bg-[var(--color-bg-primary)] min-h-screen">
       <h2 className="text-3xl font-bold mb-6 text-[var(--color-text-primary)]">User Management</h2>
-      <div className="bg-[var(--color-bg-secondary)] rounded-lg shadow-md overflow-hidden">
+      <div className="bg-[var(--color-bg-secondary)] rounded-lg shadow-md overflow-hidden overflow-x-auto">
         <div className="p-4 flex items-center justify-between">
           {loading && (
             <div className="flex items-center justify-center py-16 w-full">

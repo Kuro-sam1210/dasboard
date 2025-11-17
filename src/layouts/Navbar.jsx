@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import Modal from '../components/Modal';
 
-const Navbar = () => {
+const Navbar = ({ setSidebarOpen }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const { notifications, notificationsList, userEmail, logout, admin } = useAuth();
   const [bellOpen, setBellOpen] = useState(false);
@@ -52,13 +52,21 @@ const Navbar = () => {
   const [avatarIdx, setAvatarIdx] = useState(0);
 
   return (
-    <nav className="fixed top-0 left-64 right-0 h-16 bg-gray-800 px-4 border-b border-gray-700 flex justify-between items-center z-50 overflow-x-auto overflow-y-hidden">
-      <div className="relative">
-        <input
-          type="text"
-          placeholder="Search..."
-          className="bg-gray-700 text-[var(--color-text-primary)] rounded-full px-4 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-cyan)]"
-        />
+    <nav className="fixed top-0 left-0 lg:left-64 right-0 h-16 bg-gray-800 px-4 border-b border-gray-700 flex justify-between items-center z-50 overflow-x-auto overflow-y-hidden">
+      <div className="flex items-center space-x-4">
+        <button
+          onClick={() => setSidebarOpen(true)}
+          className="lg:hidden text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] p-2"
+        >
+          ☰
+        </button>
+        <div className="relative">
+          <input
+            type="text"
+            placeholder="Search..."
+            className="bg-gray-700 text-[var(--color-text-primary)] rounded-full px-4 py-2 w-48 md:w-64 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-cyan)]"
+          />
+        </div>
       </div>
       <div className="flex items-center space-x-6">
         <div className="relative" ref={bellRef}>

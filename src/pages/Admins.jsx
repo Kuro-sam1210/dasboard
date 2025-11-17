@@ -194,7 +194,7 @@ export default function Admins() {
           Create New Admin
         </button>
       </div>
-      <div className="bg-gray-800 rounded-lg shadow-md overflow-hidden">
+      <div className="bg-gray-800 rounded-lg shadow-md overflow-hidden overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-700">
           <thead className="bg-gray-800">
             <tr>
